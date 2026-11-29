@@ -4,15 +4,11 @@ Identity and access backend: **Echo**, **Uber FX**, **PostgreSQL**, **Redis**, *
 
 ## Before you ship a change
 
-- **Read feature docs first** when changing OIDC, SSO, federation, WebAuthn, MFA, tenants, or admin auth: [docs/README.md](docs/README.md) and the relevant [docs/features/](docs/features/) guide (see `rules/feature-knowledge.mdc`).
-- **Definition of Done** (block merge/claim-done until all pass):
-  1. **Lint** — `make lint`
-  2. **Tests** — add/update colocated `*_test.go` covering new/changed behavior (success + representative errors); then `make tests`
-  3. **Security** — follow `rules/security-practices.mdc` (auth, CSRF, secrets, PII); never commit credentials
-  4. **Coverage** — changed packages ≥ 90% statement coverage (`skills/clean-architecture-testing/SKILL.md`)
-- Run `go mod tidy` / `make dep` when dependencies change.
-- Run `make swagger-load` when routes, handlers, or swag annotations change.
-- Never commit secrets; use `cmd/server/.env.example` and `examples/env/` as references only.
+- **DoD SoT**: [../.cursor/rules/quality-bar.mdc](../.cursor/rules/quality-bar.mdc) — runbook [../.cursor/skills/quality-gates/SKILL.md](../.cursor/skills/quality-gates/SKILL.md)
+- **Feature docs first** for OIDC/SSO/federation/WebAuthn/MFA/tenants/admin: [docs/README.md](docs/README.md) + [docs/features/](docs/features/) (`rules/feature-knowledge.mdc`)
+- Package commands: `make lint`, `make tests` (≥ 90% on changed packages), `make dep` after deps, `make swagger-load` on `/api/v1` HTTP/swag changes
+- Public SDK surface: update [`../api/openapi.yaml`](../api/openapi.yaml) + `make sdk-generate`
+- Context7 before inventing Echo/FX/GORM/Atlas usage; never commit secrets (`cmd/server/.env.example` only as reference)
 
 ## Where things live (by layer)
 
@@ -102,18 +98,18 @@ make bootstrap      # postgres, redis, migrate, server
 ### Always-on rules
 | Rule | Purpose |
 |------|---------|
-| `rules/iam-core.mdc` | Module, stack, quality bar |
+| `rules/iam-core.mdc` | Module, stack, pointer to DoD |
 | `rules/development-rules.mdc` | YAGNI/KISS/DRY, pre-commit |
-| `rules/openapi-specs.mdc` | swag sync on HTTP changes |
 | `rules/security-practices.mdc` | IAM security (OIDC, sessions, MFA) |
-| `rules/feature-knowledge.mdc` | Read feature docs before auth changes |
-| `rules/git-conventions.mdc` | Commits, branches, PRs |
 
-### Contextual rules (by glob)
+### Contextual / agent-requested
 | Rule | When |
 |------|------|
+| `rules/openapi-specs.mdc` | Handlers, routes, DTOs, swagger files |
+| `rules/feature-knowledge.mdc` | Auth/OIDC/MFA/federation/session changes |
+| `rules/git-conventions.mdc` | Commits, branches, PRs |
 | `rules/go-layering.mdc` | Editing `**/*.go` |
-| `rules/observability.mdc` | Editing Go — traces, `logger.From`, IAM log redaction |
+| `rules/observability.mdc` | Editing Go — traces, `logger.From`, log redaction |
 | `rules/golang-patterns.mdc` | Editing `**/*.go` |
 | `rules/go-testing.mdc` | Editing `**/*_test.go` |
 | `rules/database-migrations.mdc` | Editing `cmd/migrations/**/*.sql` |
@@ -125,6 +121,7 @@ make bootstrap      # postgres, redis, migrate, server
 ### Skills
 | Skill | Use when |
 |-------|----------|
+| `skills/quality-gates/SKILL.md` | Lint/tests/security/coverage/perf before claiming done |
 | `skills/feature-knowledge/SKILL.md` | Load feature docs before auth/OIDC changes |
 | `skills/iam-api-manual-testing/SKILL.md` | Manual OIDC/federation/SSO/MFA curl flows |
 | `skills/system-architecture/SKILL.md` | Architecture, DDD, HA, performance |

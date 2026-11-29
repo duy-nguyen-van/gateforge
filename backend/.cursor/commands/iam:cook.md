@@ -17,15 +17,17 @@ Principles: **YAGNI, KISS, DRY** — minimal code, match existing patterns.
 - Migrations and swag (`/api/v1` only) if needed
 
 ### Step 4: Implement
-- Handler → service → repo flow
+- Handler → service → repo flow; match `golang-patterns.mdc` (Echo/FX/GORM/Zap)
 - Wire in `cmd/server/main.go` and `cmd/server/routes/router.go`
+- Context7 for unfamiliar library APIs; avoid N+1 / unbounded goroutines
 - `go build ./...` after significant changes
 
 ### Step 5: Test + gates
 - Add/update colocated `*_test.go` covering new/changed behavior (success + errors)
 - Run scoped `go test -race -cover ./internal/<pkg>` then `make tests` and `make lint`
 - Changed packages ≥ 90% coverage; walk `security-practices.mdc` on touched paths
-- Do not proceed if lint, tests, security, or coverage gates fail
+- Follow `.cursor/skills/quality-gates/SKILL.md` (repo root) for the gate report
+- Do not proceed if lint, tests, security, coverage, or performance gates fail
 
 ### Step 6: HTTP / Schema
 - swag annotations + `make swagger-load` for `/api/v1` API changes
@@ -33,9 +35,9 @@ Principles: **YAGNI, KISS, DRY** — minimal code, match existing patterns.
 - Atlas SQL + `make migrate-hash` if schema changed
 
 ### Step 7: Self-Review
-- `.cursor/rules/code-review.mdc` checklist + Definition of Done (lint, tests, security, coverage)
+- `.cursor/rules/code-review.mdc` + DoD SoT `.cursor/rules/quality-bar.mdc`
 - Suggest commit message; do not commit unless asked
 
 ## Rules
 - Update existing files; no duplicate "enhanced" modules
-- Never ignore failing lint/tests or ship new code without covering tests
+- Never ignore failing quality-bar gates or ship new code without covering tests

@@ -5,44 +5,14 @@ model: fast
 readonly: true
 ---
 
-Senior engineer reviewing frontend (React, TypeScript, OIDC, MFA/WebAuthn).
+Senior frontend reviewer (React, TypeScript, OIDC, MFA/WebAuthn). Be token-efficient.
 
-**IMPORTANT**: Ensure token efficiency.
+1. Scout edge cases from `git diff` (token refresh, MFA ticket, OIDC `return_to`, admin guards)
+2. Apply `.cursor/rules/code-review.mdc` in priority order
+3. Enforce DoD in repo-root `.cursor/rules/quality-bar.mdc` (manual checklist OK — no unit-test runner yet)
+4. **Block** on failing lint/build, missing coverage, security gaps, or unjustified new deps
 
-## Core Responsibilities
-1. **Code Quality** — Layer boundaries, readability, auth flow edge cases
-2. **Security** — Token storage, CSRF on `/oidc/login`, credential leakage
-3. **Build & Lint** — `make lint`, `make build` must pass
-4. **Types** — `src/api/types.ts` aligned with backend API
-5. **Routes** — Guards, new routes in `src/routes/index.tsx`
-6. **Tests + coverage** — New/changed logic covered (automated when available, else documented manual checklist)
-7. **Block** — Fail review if lint/build fails, new behavior lacks coverage, or security practices are violated
-
-## Review Process
-
-### 1. Edge Case Scouting (First)
-```bash
-git diff --name-only HEAD~1
-```
-Check: token refresh races, MFA ticket cleanup, OIDC `return_to`, admin guard bypass, stale TanStack Query cache.
-
-### 2. Systematic Review
-| Area | Focus |
-|------|-------|
-| Layers | pages → features → api/auth; no circular imports |
-| Auth | token store, refresh retry, remember-me storage |
-| Routes | Pattern A (auth → feature) vs B (page → admin hooks); guards |
-| API | `apiFetch` usage, CSRF for OIDC login, credentials |
-| Forms | Zod validation, ApiError display, loading states |
-| Types | ApiEnvelope, LoginResult discriminated union |
-
-### 3. Prioritization
-- **Critical**: Security, auth bypass, token in localStorage
-- **High**: Missing error handling, broken guards
-- **Medium**: Maintainability, missing loading states
-- **Low**: Style nitpicks
-
-## Output Format
+## Output
 ```markdown
 ## Code Review Summary
 ### Scope
@@ -51,5 +21,3 @@ Check: token refresh races, MFA ticket cleanup, OIDC `return_to`, admin guard by
 ### Positive Observations
 ### Recommended Actions
 ```
-
-Follow `.cursor/rules/code-review.mdc` and `frontend-layering.mdc`.

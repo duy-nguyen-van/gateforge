@@ -11,10 +11,11 @@ alwaysApply: false
 3. **Error handling** — `ApiError` surfaced safely; loading/error states in forms
 4. **State management** — Token refresh races, stale query cache, sessionStorage cleanup
 5. **Performance** — Unnecessary re-renders, missing query keys, duplicate fetches
-6. **Readability** — Layer boundaries, clear naming
-7. **Types** — `src/api/types.ts` matches backend; no unsafe casts
-8. **Tests + quality gates** — New/changed logic covered by automated tests when a runner exists; `make lint` + `make build` pass; security checklist clean
-9. **Docs** — README / `.env.example` when env or routes change
+6. **Stack idioms** — TanStack/RHF/Zod/`apiFetch`/guards used as in `react-patterns.mdc`; no parallel stacks
+7. **Readability** — Layer boundaries, clear naming
+8. **Types** — `src/api/types.ts` matches backend; no unsafe casts / `any`
+9. **Tests + quality gates** — New/changed logic covered by automated tests when a runner exists; `make lint` + `make build` pass; security checklist clean
+10. **Docs** — README / `.env.example` when env or routes change
 
 ## Route & Guard Checks
 - New routes registered in `src/routes/index.tsx`

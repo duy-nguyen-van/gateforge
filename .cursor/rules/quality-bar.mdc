@@ -1,0 +1,24 @@
+---
+description: Monorepo Definition of Done — single source of truth for lint, tests, security, idioms, performance
+alwaysApply: true
+---
+
+# Quality bar (SoT)
+
+Do not claim done, open a PR, or skip gates. Runbook: `.cursor/skills/quality-gates/SKILL.md`.
+
+## Gates
+
+1. **Lint** — `make -C backend lint` and/or `make -C frontend check`
+2. **Tests**
+   - Backend: colocated `*_test.go` (success + errors); `make -C backend tests`; changed packages ≥ 90% (`clean-architecture-testing`)
+   - Frontend: **no unit-test runner yet** — `make -C frontend check` plus a short manual checklist for auth/OIDC/MFA; add automated tests when a runner is introduced
+3. **Security** — package `security-practices.mdc`; no secrets; `make security-fs` for deploy/Docker/security-sensitive changes
+4. **Stack-first** — stdlib + installed packages only; match `golang-patterns.mdc` / `react-patterns.mdc`; no new dep for a few lines
+5. **Performance** — no N+1, unbounded concurrency, duplicate fetches, or needless re-renders on touched hot paths
+6. **Contracts** — `/api/v1` → `make -C backend swagger-load`; public SDK surface → update `api/openapi.yaml` + `make sdk-generate`
+
+## Pointers
+
+- Backend → `backend/AGENTS.md` · Frontend → `frontend/AGENTS.md`
+- Library docs → Context7 before inventing APIs

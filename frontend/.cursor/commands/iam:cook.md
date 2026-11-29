@@ -19,13 +19,15 @@ Principles: **YAGNI, KISS, DRY** — minimal code, match existing patterns.
 ### Step 4: Implement
 - Auth: feature + `AuthLayout` in routes (no page file unless needed)
 - Console/settings: page composes features; admin hooks in `features/admin/`
-- API client + types for new endpoints
+- API client + types for new endpoints; match `react-patterns.mdc`
+- Context7 for unfamiliar library APIs; stable query keys, no duplicate fetches
 - `make build` after significant changes
 
 ### Step 5: Test + gates
 - Add/update automated tests for new/changed logic when a runner exists
 - `make lint` and `make build` (or `make check`) — both must pass
 - Manual browser checklist for auth/OIDC/MFA flows; walk `security-practices.mdc`
+- Follow `.cursor/skills/quality-gates/SKILL.md` (repo root) for the gate report
 - Do not proceed if lint, build, security, or coverage gates fail
 
 ### Step 6: Docs
@@ -33,9 +35,9 @@ Principles: **YAGNI, KISS, DRY** — minimal code, match existing patterns.
 - Note backend env alignment if OIDC/WebAuthn affected
 
 ### Step 7: Self-Review
-- `.cursor/rules/code-review.mdc` checklist + Definition of Done (lint, build/tests, security)
+- `.cursor/rules/code-review.mdc` + DoD SoT `.cursor/rules/quality-bar.mdc`
 - Suggest commit message; do not commit unless asked
 
 ## Rules
 - Update existing files; no duplicate "enhanced" modules
-- Never ignore failing lint/build or ship new behavior without coverage (automated or documented manual)
+- Never ignore failing quality-bar gates; manual auth checklist required until a test runner exists

@@ -2,11 +2,11 @@
 name: clean-architecture-testing
 description: >-
   Applies Clean Architecture boundaries when writing Go unit and integration
-  tests, and drives test coverage toward at least 90% for relevant packages.
+  tests, and drives test coverage toward at least 90% for changed packages.
   Use when implementing or reviewing tests, coverage gaps, mocking strategy,
-  integration test layout, or when the user mentions clean Architecture, unit
-  test, integrate test, or coverage targets for github.com/gateforge-iam/gateforge-iam / backend.
-disable-model-invocation: true
+  integration test layout, Definition of Done, make tests, or when the user
+  mentions clean architecture, unit test, integration test, or coverage for
+  the backend Go IAM service.
 ---
 
 # Clean architecture, unit tests, integration tests, coverage

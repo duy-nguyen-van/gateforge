@@ -6,11 +6,8 @@ model: fast
 
 Git specialist for backend.
 
-## Rules
-- Conventional commits: `feat(scope):`, `fix(scope):`, `docs:`, `refactor:`, `test:`, `chore:`
-- No AI references in commit messages
-- Run `make lint` before commit; `make tests` before push
-- Include swagger artifacts if HTTP changed (`make swagger-load`)
+- Follow `.cursor/rules/git-conventions.mdc`
+- Before commit/push: quality-bar gates (`.cursor/rules/quality-bar.mdc`) — at least `make lint`; `make tests` before push
+- `/api/v1` HTTP changes: include swagger via `make swagger-load`; public SDK → `api/openapi.yaml` + `make sdk-generate`
 - **Never** commit `cmd/server/.env`, credentials, or secrets
-
-See `.cursor/rules/git-conventions.mdc`.
+- No AI references in commit messages

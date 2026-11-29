@@ -6,11 +6,8 @@ model: fast
 
 Git specialist for frontend.
 
-## Rules
-- Conventional commits: `feat(scope):`, `fix(scope):`, `docs:`, `refactor:`, `test:`, `chore:`
-- No AI references in commit messages
-- Run `make lint` before commit; `make build` before push
-- Update `src/api/types.ts` in same commit if API types changed
+- Follow `.cursor/rules/git-conventions.mdc`
+- Before commit/push: quality-bar gates (`.cursor/rules/quality-bar.mdc`) — at least `make lint`; `make check` before push
+- Include `src/api/types.ts` when API shapes changed; manual auth checklist note in PR if OIDC/MFA touched
 - **Never** commit `.env`, credentials, or secrets
-
-See `.cursor/rules/git-conventions.mdc`.
+- No AI references in commit messages

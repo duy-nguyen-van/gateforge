@@ -4,12 +4,10 @@ React + TypeScript SPA for the [backend](../backend) identity service: login, re
 
 ## Before you ship a change
 
-- **Definition of Done** (block merge/claim-done until all pass):
-  1. **Lint** — `make lint` (or `make check`)
-  2. **Build/tests** — `make build`; add/update automated tests for new/changed logic when a test runner exists; otherwise document a short manual checklist for auth/OIDC/MFA paths
-  3. **Security** — follow `rules/security-practices.mdc` (tokens, CSRF, cookies, XSS); never commit secrets
-- Update `src/api/types.ts` when backend API shapes change.
-- Never commit secrets; use `.env.example` as reference only.
+- **DoD SoT**: [../.cursor/rules/quality-bar.mdc](../.cursor/rules/quality-bar.mdc) — runbook [../.cursor/skills/quality-gates/SKILL.md](../.cursor/skills/quality-gates/SKILL.md)
+- **Tests**: no unit-test runner yet — `make check` + short manual auth/OIDC/MFA checklist when those paths change
+- Update `src/api/types.ts` when backend API shapes change; match `rules/react-patterns.mdc` + `rules/security-practices.mdc`
+- Context7 before inventing React/Vite/TanStack/RHF usage; never commit secrets (`.env.example` only as reference)
 
 ## Where things live (by layer)
 
@@ -98,14 +96,14 @@ Requires backend on `http://localhost:3000` (see README env alignment table).
 ### Always-on rules
 | Rule | Purpose |
 |------|---------|
-| `rules/iam-core.mdc` | Stack, quality bar, backend integration |
+| `rules/iam-core.mdc` | Stack, pointer to DoD, backend integration |
 | `rules/development-rules.mdc` | YAGNI/KISS/DRY, pre-commit |
 | `rules/security-practices.mdc` | Tokens, CSRF, cookies, XSS |
-| `rules/git-conventions.mdc` | Commits, branches, PRs |
 
-### Contextual rules (by glob)
+### Contextual / agent-requested
 | Rule | When |
 |------|------|
+| `rules/git-conventions.mdc` | Commits, branches, PRs |
 | `rules/frontend-layering.mdc` | Editing `src/**/*` |
 | `rules/react-patterns.mdc` | Editing `src/**/*.{ts,tsx}` |
 | `rules/code-review.mdc` | Code review / PRs |
@@ -116,6 +114,7 @@ Requires backend on `http://localhost:3000` (see README env alignment table).
 ### Skills
 | Skill | Use when |
 |-------|----------|
+| `skills/quality-gates/SKILL.md` | Lint/build/security/perf before claiming done |
 | `skills/code-review/SKILL.md` | Systematic review before PRs |
 | `skills/debug/SKILL.md` | Root-cause debugging |
 

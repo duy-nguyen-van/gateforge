@@ -1,6 +1,6 @@
 ---
-description: Read IAM feature docs before changing auth, OIDC, MFA, federation, or session logic
-alwaysApply: true
+description: Read IAM feature docs before changing auth, OIDC, MFA, federation, WebAuthn, sessions, tenants, or admin authorization
+alwaysApply: false
 ---
 
 # IAM feature documentation

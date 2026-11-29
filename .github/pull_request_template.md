@@ -23,10 +23,12 @@ Describe the tests that you ran to verify your changes. Include commands and rel
 
 ## Checklist
 
-- [ ] Backend: `make -C backend lint && make -C backend tests` (if `backend/` changed)
-- [ ] Frontend: `make -C frontend check` (if `frontend/` changed)
-- [ ] OpenAPI / SDKs: `api/openapi.yaml` updated and `make sdk-generate` when the public API changed
-- [ ] Prod binary: `make build-prod` (if embed/build pipeline changed)
-- [ ] Docs updated for behavior changes (`backend/docs/`, CONTRIBUTING, README as needed)
-- [ ] No secrets, `.env` files, or private keys in the diff
-- [ ] Tests cover the fix or new behavior
+Follow DoD: [`.cursor/rules/quality-bar.mdc`](../.cursor/rules/quality-bar.mdc).
+
+- [ ] Backend: `make -C backend lint && make -C backend tests` (if `backend/` changed; ≥ 90% on changed packages)
+- [ ] Frontend: `make -C frontend check` (if `frontend/` changed); manual auth/OIDC/MFA checklist if those paths changed
+- [ ] Security practices followed; no secrets / `.env` / private keys in the diff
+- [ ] `api/openapi.yaml` + `make sdk-generate` when the public API changed
+- [ ] Prod binary / `make security-fs` when embed/Docker/deploy changed
+- [ ] Docs updated for behavior changes
+

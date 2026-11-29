@@ -9,5 +9,6 @@ Run the backend quality gates and analyze results.
 4. Full suite: `make tests` (coverage + race + count=1)
 5. Optional coverage report: `make test-coverage` or `make test-coverage-html`
 6. Security: spot-check touched paths against `security-practices.mdc`
-7. For each failure: root cause + suggested fix
-8. Report: lint, pass/fail/skip, coverage % (changed packages), race findings, missing tests, security gaps
+7. Performance: flag N+1 / unbounded concurrency visible in the diff
+8. For each failure: root cause + suggested fix
+9. Report via repo-root `.cursor/skills/quality-gates/SKILL.md` format

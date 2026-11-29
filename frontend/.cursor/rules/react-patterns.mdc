@@ -6,48 +6,27 @@ alwaysApply: false
 
 # React & TypeScript Patterns
 
-## Components
-- Functional components only; named exports for features/pages
-- Colocate feature-specific subcomponents under `src/features/<name>/`
-- Layout shells: `AuthLayout`, `ConsoleLayout`, `LoginShell`, `AuthShell` in `src/components/layout/`
-- Brand/avatars: `GateForgeBrand`, `DefaultAvatar` — reuse in pages, don't duplicate markup
+Layering / Pattern A|B: **`frontend-layering.mdc`**. Map: **`AGENTS.md`**.
 
-## Route mounting (match existing pattern)
-- **Auth screens** (Pattern A): wire feature forms in `routes/index.tsx` inside `AuthLayout` — no page file
-- **Settings/console** (Pattern B): page in `src/pages/` composes features; console pages call admin query hooks directly
+## Components & routes
+- Functional components; named exports; colocate under `src/features/<name>/`
+- Reuse `AuthLayout` / `ConsoleLayout` / brand / avatars — don't duplicate
+- Auth: Pattern A in `routes/index.tsx` · Settings/console: Pattern B pages
 
-## Forms
-- React Hook Form + `zodResolver` + schemas from `src/auth/schemas.ts` (or feature-local Zod schemas)
-- Submit handlers: set local error state from `ApiError`; use loading flags for buttons
+## Forms & auth
+- RHF + `zodResolver` + Zod schemas; surface `ApiError.message`
+- `useAuth()` only — no duplicate token logic; guards: `ProtectedRoute` / `GuestRoute` / `AdminRoute`
 
-```tsx
-// ✅ Pattern from login-form.tsx
-try {
-  await login(values, returnTo)
-} catch (err) {
-  setError(err instanceof ApiError ? err.message : 'Sign in failed')
-}
-```
+## Server state & API
+- Admin hooks + `adminQueryKeys` in `features/admin/`; pages call them
+- Mutations invalidate via `useQueryClient`; shared UI in `console-state.tsx`
+- `apiFetch` for `/api/v1` (Bearer + refresh + `credentials: 'include'`)
+- Types: `ApiEnvelope<T>`; login discriminated unions (`isMfaChallenge`)
 
-## Auth
-- Consume auth via `useAuth()` hook — don't duplicate token logic in features
-- Protected/guest/admin routing via `ProtectedRoute`, `GuestRoute`, `AdminRoute`
+## Styling & env
+- Tailwind v4 + `cn()`; tokens in `index.css`; extend `components/ui/`
+- Lucide: named imports only · `import.meta.env.VITE_*` documented in `.env.example`
 
-## Server state (admin console)
-- Define hooks in `features/admin/use-admin-queries.ts`; call them from console **pages**
-- Stable query keys via `adminQueryKeys`; mutations invalidate via `useQueryClient`
-- Shared loading/error/empty UI: `features/admin/console-state.tsx` (`ConsoleLoadingState`, etc.)
-- Display formatting: `features/admin/admin-utils.ts`
-
-## Styling
-- Tailwind CSS v4 utility classes; design tokens in `src/index.css` (`surface`, `on-surface`, etc.)
-- Use `cn()` from `@/lib/utils` for conditional classes
-- shadcn-style components in `src/components/ui/` — extend, don't fork unnecessarily
-
-## API types
-- Response shape: `ApiEnvelope<T>` with `data` + `meta`
-- Discriminated unions for login (`LoginResult` vs MFA challenge) — use type guards like `isMfaChallenge`
-
-## Env vars
-- Read via `import.meta.env.VITE_*` — document in `.env.example`
-- Feature flags: `VITE_GOOGLE_FEDERATION_ENABLED`, `VITE_DEFAULT_TENANT_ID`
+## Performance
+- Stable query keys; no duplicate fetches; feature-local state over extra providers
+- Local list filters on the page; debounce remote search; avoid needless re-renders

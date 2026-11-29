@@ -43,3 +43,6 @@ alwaysApply: true
 - Never expose stack traces or internal errors to clients
 - Use `AppError` / `ErrorHandler` for consistent, safe responses
 - Don't leak DB schema or internal architecture in error messages
+
+## Before done
+- Walk this file on touched auth/OIDC/session/MFA/CSRF paths; then DoD SoT `.cursor/rules/quality-bar.mdc`

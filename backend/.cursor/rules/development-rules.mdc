@@ -6,39 +6,24 @@ alwaysApply: true
 # Development Rules
 
 ## Principles
-- **YAGNI**: Don't implement what you don't need yet
-- **KISS**: Simplest solution that works
-- **DRY**: Extract shared logic, don't copy-paste
+- **YAGNI** / **KISS** / **DRY** — smallest change that works; extract only when copied
 
 ## File Standards
-- **Naming**: Lowercase Go files (no underscores except `_test.go`); lowercase folder names
-- **Size**: Split large files into focused modules
-- **Comments**: Only where logic isn't self-evident. No obvious comments
+- Lowercase Go files (no underscores except `_test.go`); lowercase folders
+- Split large files; comment only non-obvious why
 
 ## Code Quality
-- Check errors explicitly — don't use `_` for error returns
-- No hardcoded secrets, API keys, or credentials
-- Validate at system boundaries (handlers, external APIs)
-- Prefer early returns over deep nesting
-- Don't log and return error at the same time
+- Check errors explicitly — no `_` for error returns
+- No hardcoded secrets; validate at handler/external boundaries
+- Prefer early returns; don't log and return the same error
 
-## Implementation Rules
-- Read existing code before modifying — understand patterns first
-- Update existing files; don't create "enhanced" copies
-- After modifying code, run `go build ./...` or targeted `go test` to verify
-- Don't over-engineer: no feature flags or backwards-compat shims for unused code
-- Three similar lines > premature abstraction
+## Implementation
+- Read existing patterns first; update in place (no "enhanced" copies)
+- Prefer stdlib + `go.mod` packages (Echo, FX, GORM, Zap); match `golang-patterns.mdc`
+- No new dependency for a few lines; Context7 before inventing library APIs
+- After edits: `go build ./...` or targeted `go test`
 
-## Definition of Done (new/changed code)
-New or changed behavior is unfinished until all of these pass:
-1. **Lint** — `make lint`
-2. **Tests** — add/update colocated `*_test.go` covering the new paths (success + representative errors); run scoped `go test` then `make tests`
-3. **Security** — satisfy `security-practices.mdc` (auth, CSRF, secrets, no PII/tokens in logs)
-4. **Coverage** — changed packages ≥ 90% statement coverage (see `skills/clean-architecture-testing/SKILL.md`)
-Do not claim the task done, open a PR, or skip these gates.
-
-## Pre-commit
-- Run `make lint` and `make tests` before push
-- Run `make dep` after dependency edits
-- Run `make swagger-load` when HTTP surface or swag annotations change
+## Done / pre-commit
+- **DoD SoT**: repo-root `.cursor/rules/quality-bar.mdc` (runbook: `.cursor/skills/quality-gates`)
+- Package commands: `make lint`, `make tests`; `make dep` after deps; `make swagger-load` on HTTP/swag changes
 - Never commit `.env`, credentials, or secrets

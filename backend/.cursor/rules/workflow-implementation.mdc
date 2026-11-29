@@ -13,9 +13,11 @@ alwaysApply: false
 - Note IAM implications (auth, sessions, OIDC)
 
 ### 2. Implement
-- Match existing patterns in the same package
+- Match existing patterns in the same package (`golang-patterns.mdc` idioms)
 - Wire new deps in `cmd/server/main.go` (FX) and routes in `router.go`
 - Handle errors with `AppError` where the file already does
+- Library/API syntax: Context7 before inventing Echo/FX/GORM usage
+- Hot path: avoid N+1 and unbounded goroutines
 
 ### 3. Test + coverage
 - Add/update colocated `*_test.go` for every new/changed behavior (success + representative errors)
@@ -26,6 +28,7 @@ alwaysApply: false
 ### 4. Lint + security
 - `make lint` must pass
 - Walk `security-practices.mdc` for auth/CSRF/secrets/PII on the touched paths
+- Optional runbook: repo-root `.cursor/skills/quality-gates/SKILL.md`
 
 ### 5. HTTP / OpenAPI
 - `/api/v1` changes: swag annotations + `make swagger-load`
@@ -36,7 +39,7 @@ alwaysApply: false
 - If schema changed: new SQL in `cmd/migrations/sql/` + `make migrate-hash`
 
 ### 7. Review & Integrate
-- Self-review diff against Definition of Done (lint + tests + security + coverage)
+- Self-review against DoD SoT: repo-root `.cursor/rules/quality-bar.mdc`
 - Conventional commit; PR with test plan — do not claim done if any gate failed
 
 ## Bug Fix Workflow

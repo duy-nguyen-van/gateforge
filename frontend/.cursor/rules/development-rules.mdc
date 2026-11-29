@@ -6,37 +6,26 @@ alwaysApply: true
 # Development Rules
 
 ## Principles
-- **YAGNI**: Don't implement what you don't need yet
-- **KISS**: Simplest solution that works
-- **DRY**: Extract shared logic, don't copy-paste
+- **YAGNI** / **KISS** / **DRY** — smallest change that works; extract only when copied
 
 ## File Standards
-- **Naming**: kebab-case files (`login-form.tsx`, `token-store.ts`); PascalCase for React components
-- **Size**: Split large files into focused modules (features vs pages vs components)
-- **Comments**: Only where logic isn't self-evident. No obvious comments
+- kebab-case files (`login-form.tsx`); PascalCase components
+- Split by features/pages/components; comment only non-obvious why
 
 ## Code Quality
-- Handle errors explicitly — surface `ApiError` messages to users; don't swallow failures silently
-- No hardcoded secrets, API keys, or credentials
-- Validate forms with Zod schemas in `src/auth/schemas.ts` (or feature-local schemas)
-- Prefer early returns over deep nesting
-- Use TypeScript strictly — avoid `any`; prefer typed API envelopes from `src/api/types.ts`
+- Surface `ApiError` to users — don't swallow failures
+- No hardcoded secrets; Zod-validate forms before API calls
+- Strict TypeScript — no `any`; types from `src/api/types.ts`
+- Prefer early returns
 
-## Implementation Rules
-- Read existing code before modifying — understand patterns first
-- Update existing files; don't create "enhanced" copies
-- After modifying code, run `npm run build` or `make check` to verify
-- Don't over-engineer: no feature flags or backwards-compat shims for unused code
-- Three similar lines > premature abstraction
+## Implementation
+- Read existing patterns first; update in place (no "enhanced" copies)
+- Prefer installed stack (TanStack Query, RHF+Zod, Router, Tailwind); match `react-patterns.mdc`
+- No new dependency for a few lines; Context7 before inventing library APIs
+- After edits: `make check` (or `make lint` + `make build`)
 
-## Definition of Done (new/changed code)
-New or changed behavior is unfinished until all of these pass:
-1. **Lint** — `make lint`
-2. **Build/tests** — `make build`; add/update automated tests for new/changed logic when a test runner is configured; cover auth/OIDC/MFA changes with a short manual checklist at minimum
-3. **Security** — satisfy `security-practices.mdc` (token storage, CSRF, cookies, XSS)
-Do not claim the task done, open a PR, or skip these gates.
-
-## Pre-commit
-- Run `make lint` and `make build` (or `make check`) before push
+## Done / pre-commit
+- **DoD SoT**: repo-root `.cursor/rules/quality-bar.mdc` (runbook: `.cursor/skills/quality-gates`)
+- **Tests**: no unit-test runner yet — lint/build + manual auth/OIDC/MFA checklist
 - Update `src/api/types.ts` when backend API shapes change
 - Never commit `.env`, credentials, or secrets

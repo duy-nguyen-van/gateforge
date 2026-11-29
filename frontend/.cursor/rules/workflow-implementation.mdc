@@ -17,12 +17,15 @@ alwaysApply: false
 - Console/settings screen → page in `src/pages/` + admin hooks in `features/admin/` if needed
 - New routes: `src/routes/index.tsx` + guards; console nav in `console-nav.ts` if applicable
 - New API calls: `src/api/client.ts` + types in `src/api/types.ts`
+- Match `react-patterns.mdc` idioms; Context7 before inventing React/TanStack/RHF APIs
+- Stable query keys; no duplicate fetches on touched paths
 
 ### 3. Test + quality gates
 - Add/update automated tests for new/changed logic when a test runner is configured
 - Auth/OIDC/MFA: short manual browser checklist with backend on `:3000`
 - Run `make lint` and `make build` (or `make check`) — both must pass
 - Walk `security-practices.mdc` for tokens/CSRF/cookies/XSS on the touched paths
+- Optional runbook: repo-root `.cursor/skills/quality-gates/SKILL.md`
 
 ### 4. Backend alignment
 - Env vars: update `.env.example` and note matching backend vars in README
@@ -30,7 +33,7 @@ alwaysApply: false
 - API shape changes: update `src/api/types.ts`; optional `make generate-api`
 
 ### 5. Review & Integrate
-- Self-review diff against Definition of Done (lint + build/tests + security)
+- Self-review against DoD SoT: repo-root `.cursor/rules/quality-bar.mdc` (manual checklist OK — no unit-test runner yet)
 - Conventional commit; PR with test plan — do not claim done if any gate failed
 
 ## Bug Fix Workflow

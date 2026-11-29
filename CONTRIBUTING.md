@@ -136,18 +136,19 @@ Rules: lowercase subject, imperative mood ("add" not "added"), no trailing perio
 4. Describe what changed, why, and how to test.
 5. Include screenshots for UI changes; include curl output or logs for API/auth flow changes when helpful.
 
-**CI must pass** for the areas you changed. Agents and contributors treat this as the Definition of Done: **lint + tests covering new code + security practices**.
+**CI must pass** for areas you changed. **Definition of Done (SoT):** [`.cursor/rules/quality-bar.mdc`](.cursor/rules/quality-bar.mdc). Runbook: [`.cursor/skills/quality-gates/SKILL.md`](.cursor/skills/quality-gates/SKILL.md).
 
 | Area | Checks |
 |------|--------|
-| `backend/` | `make -C backend lint`, `go build ./...`, `make -C backend tests`; new/changed paths covered (≥ 90% on changed packages); follow `backend/.cursor/rules/security-practices.mdc` |
-| `frontend/` | `npm run lint`, `npm run build`; cover new logic with automated tests when available (else document manual checklist); follow `frontend/.cursor/rules/security-practices.mdc` |
+| `backend/` | `make -C backend lint`, `make -C backend tests` (≥ 90% on changed packages); `security-practices.mdc` |
+| `frontend/` | `make -C frontend check`; no unit-test runner yet — document manual auth/OIDC/MFA checklist when those paths change; `security-practices.mdc` |
+| `api/` / `sdk/` | update `api/openapi.yaml` + `make sdk-generate` on public HTTP contract changes |
 | Embed / Docker / root Makefile | `make build-prod`; prefer `make security-fs` / `make security` for deploy-sensitive changes |
 
 ## Code style
 
-- **Go**: idiomatic style, explicit error handling, layer boundaries per [`backend/AGENTS.md`](backend/AGENTS.md). Do not commit secrets or production URLs.
-- **TypeScript/React**: match patterns in `frontend/src/`; strict types, no `any`. Tokens stay in memory / session storage per existing auth patterns.
+- **Go**: Echo/FX/GORM/Zap idioms; layer boundaries per [`backend/AGENTS.md`](backend/AGENTS.md). Prefer stdlib + existing deps.
+- **TypeScript/React**: `react-patterns.mdc`; strict types, no `any`; stable query keys; token storage per existing auth patterns.
 
 ## What not to commit
 

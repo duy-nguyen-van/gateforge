@@ -1,0 +1,20 @@
+---
+description: Keep api/openapi.yaml and generated SDKs in sync when the public HTTP contract changes
+globs: "{api/**,sdk/**}"
+alwaysApply: false
+---
+
+# API / SDK contract
+
+- **SoT for SDKs**: [`api/openapi.yaml`](../../api/openapi.yaml) — not `backend/docs/swagger.yaml`
+- Swagger UI / swag still documents `/api/v1` exploration only
+
+## When the public HTTP surface changes
+
+1. Update handlers/DTOs in `backend/`
+2. Update `api/openapi.yaml` (stable `operationId`s)
+3. `make sdk-generate` from repo root
+4. Commit `api/openapi.yaml` + regenerated `sdk/go/openapi` + `sdk/typescript/src/generated`
+5. CI `sdk.yml` fails on drift
+
+See [`api/README.md`](../../api/README.md) and [`sdk/README.md`](../../sdk/README.md).

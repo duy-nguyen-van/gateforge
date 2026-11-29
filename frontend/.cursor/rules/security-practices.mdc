@@ -34,3 +34,7 @@ alwaysApply: true
 ## Error Handling
 - Never expose internal backend details in UI copy
 - Handle 401 on protected routes via guards + token refresh; redirect to `/login` when refresh fails
+
+## Before done
+- Walk this file on touched auth/token/CSRF/cookie/XSS paths; then DoD SoT `.cursor/rules/quality-bar.mdc`
+- Prefer `apiFetch` + existing auth helpers over new request stacks

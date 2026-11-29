@@ -39,11 +39,13 @@ Use this skill when working under `backend/` or when the user asks about the IAM
 
 ## Tests And Checks (Definition of Done)
 
-New/changed code is unfinished until all pass:
+**SoT**: repo-root `.cursor/rules/quality-bar.mdc` · runbook `.cursor/skills/quality-gates/SKILL.md`.
+
+Package commands until all pass:
 1. **Lint** — `make lint`
-2. **Tests** — add/update the smallest meaningful test (success + representative error); then scoped `go test -race -cover ./internal/<package>` and `make tests`
-3. **Security** — auth/CSRF/secrets/PII per `security-practices.mdc`
-4. **Coverage** — changed packages ≥ 90% statement coverage
+2. **Tests** — colocated tests (success + errors); scoped `go test -race -cover ./internal/<package>`; `make tests`; changed packages ≥ 90%
+3. **Security** — `security-practices.mdc`; stack idioms in `golang-patterns.mdc`; no N+1 / unbounded goroutines on hot paths
+4. **Contracts** — `/api/v1` → `make swagger-load`; public SDK → `api/openapi.yaml` + `make sdk-generate`
 
 - Unit tests stay fast; Docker/Postgres tests require `//go:build integration`.
 - Use table-driven tests and existing `testify/require` patterns.
@@ -51,7 +53,7 @@ New/changed code is unfinished until all pass:
 
 ## Review Checklist
 
-Check in this order: correctness, auth/security, error leaks, layer boundaries, concurrency/cache races, N+1 or extra Redis calls, tests + coverage for new paths, lint/tests green, OpenAPI/manual docs drift. Block if any gate fails.
+Follow `.cursor/rules/code-review.mdc`. Block if any quality-bar gate fails.
 
 ## Git
 

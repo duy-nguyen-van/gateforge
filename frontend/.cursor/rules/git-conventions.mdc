@@ -1,6 +1,6 @@
 ---
-description: Git workflow, conventional commits, branch naming, PR standards
-alwaysApply: true
+description: Git workflow, conventional commits, branch naming, PR standards. Use when committing, branching, or opening a PR.
+alwaysApply: false
 ---
 
 # Git Conventions
@@ -38,7 +38,7 @@ Rules:
 - Title matches conventional commit format
 - Description: what changed, why, how to test
 - Keep PRs focused — one concern per PR
-- Ensure CI passes (`make lint`, `make build`); new/changed logic covered by tests when available (else documented manual checklist) and security practices satisfied
+- Ensure quality-bar gates pass (`.cursor/rules/quality-bar.mdc`); manual auth checklist until a unit-test runner exists
 - Note backend env alignment when auth/OIDC/WebAuthn behavior changed
 
 ## What NOT to Commit

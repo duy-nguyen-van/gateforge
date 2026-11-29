@@ -24,7 +24,7 @@ require (
 	github.com/google/uuid v1.6.0
 	github.com/joho/godotenv v1.5.1
 	github.com/labstack/echo-otel/v4 v4.0.0
-	github.com/labstack/echo/v4 v4.16.3
+	github.com/labstack/echo/v4 v4.16.6
 	github.com/lib/pq v1.12.3
 	github.com/newrelic/go-agent/v3 v3.45.0
 	github.com/pquerna/otp v1.5.0
